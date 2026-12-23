@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Componentes de Gráficas (Reutilizables)</title>
+  <!-- Enlaza la hoja de estilos externa -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- =====================================================================
+       [INICIO] HTML COMPONENTE 1: TARJETAS KPI
+       ---------------------------------------------------------------------
+       Contrato con JS: cualquier elemento con .kpi-value[data-count] será
+       animado por runKpiCounters().
+       Atributos opcionales:
+       - data-decimals="1" (por defecto 0)
+       - data-suffix="%"   (por defecto "")
+       ===================================================================== -->
+  <section class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Score</div>
+      <div class="kpi-value" data-count="85" data-suffix="">0</div>
+      <div class="kpi-hint">Últimos 14 días</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Emails enviados</div>
+      <div class="kpi-value" data-count="64" data-suffix="">0</div>
+      <div class="kpi-hint">Últimos 30 días</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Rescatados de spam</div>
+      <div class="kpi-value" data-count="100.0" data-decimals="1" data-suffix="%">0</div>
+      <div class="kpi-hint">9 de 9 movidos</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Inbox rate</div>
+      <div class="kpi-value" data-count="85.0" data-decimals="1" data-suffix="%">0</div>
+      <div class="kpi-hint">Media del periodo</div>
+    </div>
+  </section>
+  <!-- [FIN] HTML COMPONENTE 1 -->
+
+  <!-- =====================================================================
+       [INICIO] HTML COMPONENTE 2: MEDIDOR RADIAL (GAUGE)
+       ---------------------------------------------------------------------
+       Contrato con JS: requiere #gauge-arc (path) y #gauge-val (texto).
+       Si cambias el viewBox, ajusta también las coordenadas del texto.
+       ===================================================================== -->
+  <section class="card">
+    <h3>Medidor radial (Reputation Gauge)</h3>
+    <p class="sub">SVG puro con animación de relleno en el arco.</p>
+    <div class="gauge-wrap">
+      <svg id="gauge-svg" width="260" height="210" viewBox="0 0 260 210">
+        <defs>
+          <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#e11d48" />
+            <stop offset="50%" stop-color="#d97706" />
+            <stop offset="100%" stop-color="#059669" />
+          </linearGradient>
+        </defs>
+        <path class="gauge-arc-bg" d="M 45 170 A 90 90 0 1 1 215 170" />
+        <path id="gauge-arc" class="gauge-arc-val" stroke="url(#gaugeGrad)" d="M 45 170 A 90 90 0 1 1 215 170" />
+        <text x="130" y="95" text-anchor="middle" font-size="11" fill="#94a3b8" letter-spacing="1.5">SCORE</text>
+        <text id="gauge-val" x="130" y="138" text-anchor="middle" font-size="44" font-weight="700" fill="#111827">0</text>
+        <text id="gauge-lbl" x="130" y="160" text-anchor="middle" font-size="13" font-weight="600" fill="#059669">Good</text>
+      </svg>
+    </div>
+  </section>
+  <!-- [FIN] HTML COMPONENTE 2 -->
+
+  <!-- =====================================================================
+       [INICIO] HTML COMPONENTE 3: SANKEY SIMPLE
+       ---------------------------------------------------------------------
+       Contrato con JS: renderSankey() reemplaza el contenido de #sankey-svg.
+       ===================================================================== -->
+  <section class="card">
+    <h3>Flujo tipo Sankey (3 etapas)</h3>
+    <p class="sub">Para mostrar cómo se divide un volumen inicial en ramas.</p>
+    <svg id="sankey-svg" class="chart-svg" viewBox="0 0 800 260"></svg>
+  </section>
+  <!-- [FIN] HTML COMPONENTE 3 -->
+
+  <!-- =====================================================================
+       [INICIO] HTML COMPONENTE 4: EMBUDO HORIZONTAL (FUNNEL)
+       ---------------------------------------------------------------------
+       Contrato con JS: renderFunnel() genera segmentos y curvas en #funnel-svg.
+       ===================================================================== -->
+  <section class="card">
+    <h3>Embudo horizontal (Funnel)</h3>
+    <p class="sub">Cada paso escala proporcionalmente con curvas Bézier suaves.</p>
+    <div class="funnel-wrap">
+      <svg id="funnel-svg" class="chart-svg" viewBox="0 0 800 220"></svg>
+    </div>
+  </section>
+  <!-- [FIN] HTML COMPONENTE 4 -->
+
+  <!-- =====================================================================
+       [INICIO] HTML COMPONENTE 5: CALENDARIO HEATMAP
+       ---------------------------------------------------------------------
+       Contrato con JS: renderCalendar() inyecta cabeceras y celdas en
+       #calendar-grid.
+       ===================================================================== -->
+  <section class="card">
+    <h3>Calendario de actividad (Heatmap)</h3>
+    <p class="sub">CSS Grid puro. Cambia el estado de cada día con las clases lvl-good, lvl-warn o lvl-bad.</p>
+    <div id="calendar-grid" class="cal-grid"></div>
+  </section>
+  <!-- [FIN] HTML COMPONENTE 5 -->
+
+  <!-- =====================================================================
+       [INICIO] HTML COMPONENTE 6: BARRAS DE PROVEEDOR
+       ---------------------------------------------------------------------
+       Contrato con JS: renderProviders() pinta filas en #providers-container.
+       ===================================================================== -->
+  <section class="card">
+    <h3>Estado por proveedor (Celdas diarias)</h3>
+    <p class="sub">Útil para uptime, SLA o entregabilidad diaria.</p>
+    <div id="providers-container"></div>
+  </section>
+  <!-- [FIN] HTML COMPONENTE 6 -->
+
+  <!-- =====================================================================
+       [INICIO] HTML COMPONENTE 7: GRÁFICA MIXTA (BARRAS + LÍNEA)
+       ---------------------------------------------------------------------
+       Contrato con JS: renderComboChart() dibuja ejes, barras y serie lineal
+       en #combo-svg.
+       ===================================================================== -->
+  <section class="card">
+    <h3>Barras apiladas + línea de tasa (%)</h3>
+    <p class="sub">Doble eje: volumen a la izquierda, porcentaje a la derecha.</p>
+    <svg id="combo-svg" class="chart-svg" viewBox="0 0 800 240"></svg>
+  </section>
+  <!-- [FIN] HTML COMPONENTE 7 -->
+
+  <!-- Enlaza el script al final del body para que el DOM ya exista al ejecutarse -->
+  <script src="app.js"></script>
+</body>
+</html>
