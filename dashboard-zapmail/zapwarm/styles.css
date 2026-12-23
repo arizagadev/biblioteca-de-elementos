@@ -1,0 +1,159 @@
+/* =====================================================================
+   [INICIO] BASE COMÚN (Tokens, reset y tarjeta genérica)
+   ---------------------------------------------------------------------
+   Qué hace: define variables CSS (colores/bordes), un reset mínimo y
+   la clase .card para envolver cualquier gráfica sin depender de un
+   framework.
+   Cuándo copiarlo: una sola vez por página si quieres mantener la
+   estética neutra; si ya tienes tu propio CSS, mapea las variables.
+   ===================================================================== */
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --border: #e5e7eb;
+  --text: #111827;
+  --muted: #6b7280;
+  --green: #059669;
+  --amber: #d97706;
+  --red: #e11d48;
+  --indigo: #4f46e5;
+  --purple: #9333ea;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding: 24px;
+  display: grid;
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  overflow: hidden; /* Evita que SVGs o transformaciones se salgan del borde */
+}
+.card h3 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+.card .sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+/* [FIN] BASE COMÚN */
+
+/* =====================================================================
+   [INICIO] CSS COMPONENTE 1: TARJETA KPI
+   ---------------------------------------------------------------------
+   Qué hace: maqueta un grid responsive de tarjetas métricas.
+   Nota: la animación numérica la controla runKpiCounters() en app.js.
+   ===================================================================== */
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.kpi-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+.kpi-label { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.kpi-value { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+.kpi-hint { font-size: 11px; color: var(--muted); margin-top: 6px; }
+/* [FIN] CSS COMPONENTE 1 */
+
+/* =====================================================================
+   [INICIO] CSS COMPONENTE 2: MEDIDOR RADIAL (GAUGE)
+   ---------------------------------------------------------------------
+   Qué hace: define el trazo base gris y el trazo activo animado.
+   Truco técnico: stroke-dashoffset se anima con CSS transition; el JS
+   calcula la longitud real del <path> con getTotalLength().
+   ===================================================================== */
+.gauge-wrap { display: flex; flex-direction: column; align-items: center; }
+.gauge-arc-bg { fill: none; stroke: #f1f5f9; stroke-width: 14; stroke-linecap: round; }
+.gauge-arc-val {
+  fill: none;
+  stroke-width: 14;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* [FIN] CSS COMPONENTE 2 */
+
+/* =====================================================================
+   [INICIO] CSS COMPONENTE 3: SANKEY SIMPLE
+   ---------------------------------------------------------------------
+   Qué hace: feedback visual al pasar el ratón por las cintas de flujo.
+   ===================================================================== */
+.sankey-flow { transition: opacity 0.2s; cursor: pointer; }
+.sankey-flow:hover { opacity: 0.9; }
+/* [FIN] CSS COMPONENTE 3 */
+
+/* =====================================================================
+   [INICIO] CSS COMPONENTE 4: EMBUDO HORIZONTAL (FUNNEL)
+   ---------------------------------------------------------------------
+   Qué hace: permite scroll horizontal en pantallas estrechas para no
+   aplastar etiquetas de etapas.
+   ===================================================================== */
+.funnel-wrap { width: 100%; overflow-x: auto; }
+.funnel-bar { transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: left center; }
+/* [FIN] CSS COMPONENTE 4 */
+
+/* =====================================================================
+   [INICIO] CSS COMPONENTE 5: CALENDARIO HEATMAP
+   ---------------------------------------------------------------------
+   Qué hace: rejilla de 7 columnas con celdas cuadradas/rectangulares y
+   modificadores semánticos (.lvl-good, .lvl-warn, .lvl-bad).
+   ===================================================================== */
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; max-width: 420px; }
+.cal-head { text-align: center; font-size: 11px; color: var(--muted); font-weight: 600; padding-bottom: 4px; }
+.cal-cell {
+  aspect-ratio: 1.3;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid #f1f5f9;
+  background: #f9fafb;
+  color: #64748b;
+  transition: transform 0.15s;
+  cursor: default;
+}
+.cal-cell:hover { transform: scale(1.06); }
+.cal-cell.lvl-good { background: var(--green); color: #fff; border-color: transparent; }
+.cal-cell.lvl-warn { background: var(--amber); color: #fff; border-color: transparent; }
+.cal-cell.lvl-bad  { background: var(--red);   color: #fff; border-color: transparent; }
+/* [FIN] CSS COMPONENTE 5 */
+
+/* =====================================================================
+   [INICIO] CSS COMPONENTE 6: BARRAS DE ESTADO POR PROVEEDOR
+   ---------------------------------------------------------------------
+   Qué hace: alinea etiqueta/porcentaje a la izquierda y una tira de 30
+   celdas a la derecha. Las celdas vacías usan borde punteado para
+   representar "sin datos" o huecos históricos.
+   ===================================================================== */
+.prov-row { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+.prov-meta { width: 130px; flex-shrink: 0; }
+.prov-name { font-size: 13px; color: var(--muted); }
+.prov-pct  { font-size: 16px; font-weight: 700; }
+.prov-cells { display: grid; grid-template-columns: repeat(30, 1fr); gap: 3px; flex: 1; }
+.prov-cell {
+  height: 36px;
+  border-radius: 4px;
+  background: #fff;
+  border: 1px dashed #e2e8f0;
+}
+.prov-cell.good { background: var(--green); border: none; }
+.prov-cell.warn { background: #e59a47; border: none; }
+.prov-cell.bad  { background: var(--red); border: none; }
+/* [FIN] CSS COMPONENTE 6 */
+
+/* =====================================================================
+   [INICIO] CSS COMPONENTE 7: GRÁFICA MIXTA (SVG)
+   ---------------------------------------------------------------------
+   Qué hace: escalado fluido del SVG y estilos de rejilla/ejes.
+   ===================================================================== */
+.chart-svg { width: 100%; height: auto; display: block; }
+.grid-line { stroke: #f1f5f9; stroke-dasharray: 4 4; }
+.axis-label { font-size: 11px; fill: #94a3b8; }
+/* [FIN] CSS COMPONENTE 7 */
